@@ -8,21 +8,19 @@ const companies = [
 ]
 
 
-// adicionar 10% do valor de mercado para cada uma
-//filtrar companias fundadas antes de 90's
-//somar valor de mercado das empresas restantes
-
-const marketOldCompanies = companies.map(company => {
+const add10percent = (company) => {
     company.marketValue = company.marketValue * 1.1;
-    return company;
-})
-    .filter(company => company.foundedOn < 1990)
-    .reduce((acc, company) => {
-        return acc + company.marketValue
-    }, 0)
+    return company;}
 
+const filterCompanies = (company) => company.foundedOn < 1990;//arrow function não precisa de chaves pq tem uma linha
 
+const calculateTotalMarketValue = (acc, company) => {
+    return acc + company.marketValue;
+};
 
+const marketOldCompanies = companies
+    .map(add10percent)
+    .filter(filterCompanies)
+    .reduce(calculateTotalMarketValue, 0);
 
-console.log(marketOldCompanies)
-
+console.log(marketOldCompanies);
