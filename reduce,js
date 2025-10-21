@@ -1,0 +1,16 @@
+const cart = [
+    {produto:"abacte", preço:5, kg:1}, // preço funciona no js, 
+    {produto:"limao", preço:3.55, kg:1.3}, //mas seria melhor colocar
+    {produto:"morango", preço:1.2, kg:2}, //"PRECO" sem cedilha pra 
+    {produto:"caju", preço:5.4, kg:1.67},// melhorar a
+    {produto:"tomate", preço:11.9, kg:3}//consistência e legibilidade
+]
+const total = cart.reduce((acc,value) =>{
+
+
+return  acc + value.preço * value.kg
+
+},0)
+
+
+console.log(total.toFixed(2));

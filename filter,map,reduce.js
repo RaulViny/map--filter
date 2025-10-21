@@ -6,7 +6,9 @@ const companies = [
     { name: 'Spotify', marketValue: 30, CEO: 'Daniel Ek', foundedOn: 2006 },
     { name: 'Apple', marketValue: 845, CEO: 'Tim Cook', foundedOn: 1976 },
 ]
-
+// adicionar 10% do valor de mercado para cada uma (map)
+// filtrar companias fundadas antes de 90's (filter) 
+// somar valor de mercado das empresas restantes(reduce)
 
 const add10percent = (company) => {
     company.marketValue = company.marketValue * 1.1;
